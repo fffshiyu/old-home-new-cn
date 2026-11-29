@@ -273,6 +273,9 @@ html:not(.js) .route .head { display: none; }
 .form textarea { resize: vertical; min-height: 96px; }
 .form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
 .form__note { font-size: 13px; }
+.form label.form__check { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.5; cursor: pointer; }
+.form .form__check input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; padding: 0; accent-color: var(--blue); cursor: pointer; }
+.form .form__check input[aria-invalid="true"] { outline: 2px solid var(--red); outline-offset: 2px; }
 .form__note a { color: var(--mute); }
 .form .btn { justify-self: start; }
 .form__status { font-size: 15px; min-height: 1.6em; color: var(--ink); }

@@ -100,10 +100,11 @@
   const form = document.querySelector('[data-form]');
   if (form) {
     const status = form.querySelector('.form__status'), btn = form.querySelector('button');
+    form.addEventListener('input', (ev) => ev.target.removeAttribute('aria-invalid'));
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       let ok = true;
-      $$('[required]', form).forEach((f) => { const bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value)); f.setAttribute('aria-invalid', bad); if (bad && ok) { f.focus(); ok = false; } });
+      $$('[required]', form).forEach((f) => { const bad = f.type === 'checkbox' ? !f.checked : !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value)); f.setAttribute('aria-invalid', bad); if (bad && ok) { f.focus(); ok = false; } });
       if (!ok) return;
       if (form._honey && form._honey.value) return;
       status.className = 'form__status'; status.textContent = form.dataset.sending; btn.disabled = true;

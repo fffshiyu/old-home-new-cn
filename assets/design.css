@@ -378,3 +378,9 @@ html.dark .ds .theme .sun { display: block; }
 /* Kennzahlen oben (zh): nur an Satzzeichen umbrechen, damit kein einzelnes Zeichen allein in die nächste Zeile rutscht
    („不来梅哈芬（Bremerhaven），| 紧邻集装箱码头“), Korrektur des chinesischen Prüfers, 26.11.2026 */
 :lang(zh) .facts dd { line-break: strict; word-break: keep-all; overflow-wrap: anywhere; }
+/* Kontaktformular: Feldnamen in unserem Blau, Einwilligung als Checkbox (Wunsch des Nutzers, 29.11.2026) */
+.ds .form label { color: var(--blue-t); }
+.ds .form .form__check { color: var(--mute); }
+.ds .form .form__check a { color: var(--blue-t); }
+.ds .form .form__check input { accent-color: var(--blue-t); }
+.ds .form .form__check:has([aria-invalid="true"]) { color: var(--red-t); }
